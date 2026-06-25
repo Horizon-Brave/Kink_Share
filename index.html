@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kink Bonding — kink & intimacy checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;
+  --surface:#14141b;
+  --surface2:#1c1c26;
+  --raised:#23232f;
+  --line:#2a2a38;
+  --line2:#373748;
+  --text:#f3f3f7;
+  --dim:#9696a6;
+  --faint:#62626f;
+
+  --pink:#ff2e83;
+  --blue:#2f9bff;
+  --violet:#9a5cff;
+
+  --love:var(--pink);
+  --like:var(--blue);
+  --interested:var(--violet);
+  --no:#8b8b99;
+
+  --radius:14px;
+  --gap:14px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(255,46,131,.10), transparent 60%),
+    radial-gradient(1100px 700px at 95% 0%, rgba(47,155,255,.10), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+.wrap{max-width:1040px;margin:0 auto;padding:26px 18px 90px;position:relative}
+
+/* ---------- Header ---------- */
+.brand{
+  font-family:"Syne",system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(38px,8vw,68px);
+  letter-spacing:-.02em;
+  line-height:.95;
+  margin:0;
+  background:linear-gradient(96deg,var(--pink),var(--violet) 48%,var(--blue));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 18px rgba(255,46,131,.18));
+}
+.tagline{color:var(--dim);margin:8px 0 0;font-size:15px;max-width:60ch}
+.tagline b{color:var(--text);font-weight:600}
+
+/* ---------- Legend ---------- */
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  margin:20px 0 0;padding:12px 14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+}
+.legend-title{color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-right:4px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--dim)}
+
+/* shared swatch */
+.sw{
+  width:24px;height:24px;border-radius:50%;
+  border:2px solid;background:transparent;cursor:pointer;padding:0;flex:none;
+  position:relative;transition:transform .12s ease, box-shadow .2s ease, background .15s ease, opacity .15s ease;
+}
+.sw.love{border-color:var(--love)}
+.sw.like{border-color:var(--like)}
+.sw.interested{border-color:var(--interested)}
+.sw.no{border-color:var(--no)}
+.legend-item .sw{cursor:default}
+.legend-item .sw.love{background:var(--love);box-shadow:0 0 12px -3px var(--love)}
+.legend-item .sw.like{background:var(--like);box-shadow:0 0 12px -3px var(--like)}
+.legend-item .sw.interested{background:var(--interested);box-shadow:0 0 12px -3px var(--interested)}
+.legend-item .sw.no{background:var(--no)}
+
+/* ---------- Toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg-btn{
+  appearance:none;border:0;background:transparent;color:var(--dim);
+  font:inherit;font-weight:600;font-size:13.5px;padding:7px 16px;border-radius:999px;cursor:pointer;
+  transition:color .15s ease,background .15s ease;
+}
+.seg-btn:hover{color:var(--text)}
+.seg-btn.active{color:#0a0a0f;background:linear-gradient(96deg,var(--pink),var(--blue));box-shadow:0 4px 16px -6px rgba(255,46,131,.5)}
+
+.spacer{flex:1 1 auto}
+
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:0 6px 0 14px;min-width:170px;flex:1 1 180px;max-width:320px;
+}
+.search input{appearance:none;border:0;background:transparent;color:var(--text);font:inherit;padding:9px 0;width:100%;outline:none}
+.search input::placeholder{color:var(--faint)}
+.search svg{flex:none;color:var(--faint)}
+.search .clear{appearance:none;border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;border-radius:50%}
+.search .clear:hover{color:var(--text)}
+
+.btn{
+  appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--text);
+  font:inherit;font-weight:600;font-size:13.5px;padding:9px 14px;border-radius:10px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:border-color .15s ease,background .15s ease,transform .08s ease;
+}
+.btn:hover{border-color:var(--blue);background:var(--surface2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{border-color:transparent;background:linear-gradient(96deg,var(--pink),var(--violet));color:#0a0a0f}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn .ic{font-size:16px;line-height:1}
+
+.statline{color:var(--faint);font-size:12.5px;margin:14px 2px 18px;display:flex;gap:14px;flex-wrap:wrap}
+.statline b{color:var(--dim);font-weight:600}
+
+/* ---------- Category ---------- */
+.cat{margin:0 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cat-head{
+  display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.018),transparent);
+  border-bottom:1px solid var(--line);position:relative;
+}
+.cat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--pink),var(--blue));opacity:.85}
+.chev{flex:none;color:var(--dim);transition:transform .2s ease;display:grid;place-items:center}
+.cat.collapsed .chev{transform:rotate(-90deg)}
+.cat.collapsed .cat-head{border-bottom-color:transparent}
+.cat-title{font-family:"Syne",system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;margin:0;flex:1 1 auto}
+.cat-count{color:var(--faint);font-size:12px;font-weight:600;background:var(--raised);padding:3px 9px;border-radius:999px;flex:none}
+.cat-actions{display:flex;gap:4px;flex:none}
+.iconbtn{
+  appearance:none;border:1px solid transparent;background:transparent;color:var(--faint);
+  width:32px;height:32px;border-radius:9px;cursor:pointer;display:grid;place-items:center;
+  font-size:15px;transition:color .15s ease,background .15s ease,border-color .15s ease;
+}
+.iconbtn:hover{color:var(--text);background:var(--raised)}
+.iconbtn.add:hover{color:var(--blue);border-color:var(--blue)}
+.iconbtn.del:hover{color:var(--pink);border-color:var(--pink)}
+
+.items{padding:4px 6px 8px}
+.cat.collapsed .items{display:none}
+.empty-cat{color:var(--faint);font-size:13.5px;padding:14px 12px;font-style:italic}
+
+/* ---------- Item (edit mode) ---------- */
+.item{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;
+  padding:11px 10px;border-radius:10px;position:relative;
+}
+.item + .item{border-top:1px solid var(--line)}
+.item:hover{background:var(--surface2)}
+.item-name{flex:1 1 230px;min-width:160px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px}
+.item-x{
+  appearance:none;border:0;background:transparent;color:var(--faint);cursor:pointer;
+  width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex:none;
+  opacity:0;transition:opacity .15s ease,color .15s ease,background .15s ease;
+}
+.item:hover .item-x{opacity:1}
+.item-x:hover{color:var(--pink);background:rgba(255,46,131,.12)}
+
+.dirs{display:flex;gap:8px 22px;flex-wrap:wrap}
+.dir{display:flex;align-items:center;gap:10px}
+.dir-label{color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;width:62px;flex:none}
+.rate{display:flex;gap:8px}
+.rate .sw{opacity:.5}
+.rate .sw:hover{opacity:1;transform:scale(1.12)}
+.rate .sw.on{opacity:1}
+.rate .sw.love.on{background:var(--love);box-shadow:0 0 14px -3px var(--love)}
+.rate .sw.like.on{background:var(--like);box-shadow:0 0 14px -3px var(--like)}
+.rate .sw.interested.on{background:var(--interested);box-shadow:0 0 14px -3px var(--interested)}
+.rate .sw.no.on{background:var(--no);box-shadow:0 0 12px -4px var(--no)}
+.sw:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+
+/* inline rename input */
+.rename-input{
+  font:inherit;font-weight:500;color:var(--text);background:var(--raised);
+  border:1px solid var(--blue);border-radius:8px;padding:5px 9px;outline:none;width:min(100%,360px);
+}
+.cat-title .rename-input{font-family:"Syne",sans-serif;font-weight:700;font-size:18px}
+
+/* ---------- Compare mode ---------- */
+.cmp-item{padding:12px 10px;border-radius:10px}
+.cmp-item + .cmp-item{border-top:1px solid var(--line)}
+.cmp-name{font-weight:600;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.badge.spark{color:var(--pink);background:rgba(255,46,131,.14);box-shadow:0 0 14px -6px var(--pink)}
+.badge.limit{color:var(--dim);background:var(--raised)}
+.cmp-grid{display:grid;grid-template-columns:78px 1fr 1fr;gap:7px 12px;align-items:center;max-width:560px}
+.cmp-h{color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.cmp-who{color:var(--dim);font-size:13px;font-weight:600}
+.pill{display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);min-width:84px}
+.pill.love{color:#0a0a0f;background:var(--love);border-color:transparent}
+.pill.like{color:#0a0a0f;background:var(--like);border-color:transparent}
+.pill.interested{color:#0a0a0f;background:var(--interested);border-color:transparent}
+.pill.no{color:var(--text);background:var(--raised);border-color:var(--line2)}
+.pill.empty{color:var(--faint);min-width:84px}
+.cmp-item.has-spark{background:linear-gradient(180deg,rgba(255,46,131,.06),transparent);box-shadow:inset 2px 0 0 var(--pink)}
+
+/* ---------- Modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(5,5,9,.72);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:18px;z-index:50;opacity:0;animation:fade .15s ease forwards}
+@keyframes fade{to{opacity:1}}
+.modal{background:var(--surface);border:1px solid var(--line2);border-radius:18px;padding:22px;width:min(420px,100%);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.modal h3{font-family:"Syne",sans-serif;margin:0 0 4px;font-size:20px}
+.modal p{color:var(--dim);font-size:14px;margin:0 0 16px}
+.modal-input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line2);
+  border-radius:11px;padding:12px 14px;outline:none;margin-bottom:18px}
+.modal-input:focus{border-color:var(--blue)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.modal-actions .btn{padding:10px 18px}
+.btn.danger{border-color:transparent;background:linear-gradient(96deg,#ff2e83,#ff5d5d);color:#0a0a0f}
+
+/* ---------- Footer ---------- */
+.foot{color:var(--faint);font-size:12.5px;text-align:center;margin-top:34px;line-height:1.7}
+.foot a{color:var(--dim)}
+
+@media (max-width:560px){
+  .dir-label{width:auto}
+  .item-name{flex-basis:100%}
+  .cmp-grid{grid-template-columns:62px 1fr 1fr}
+  .pill,.pill.empty{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+/* ---------- top-right decoration ---------- */
+.decor{position:absolute;top:8px;right:8px;width:184px;max-width:44vw;pointer-events:none;z-index:2;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.decor svg{display:block;width:100%;height:auto}
+@media (max-width:700px){ .decor{width:126px;top:4px;right:4px;opacity:.95} }
+@media (max-width:430px){ .decor{width:102px;opacity:.9} }
+
+/* ---------- hover tooltip ---------- */
+.tip{position:fixed;z-index:80;max-width:268px;background:linear-gradient(180deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.45;color:var(--text);
+  box-shadow:0 16px 40px -12px rgba(0,0,0,.7);pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity .13s ease,transform .13s ease}
+.tip.show{opacity:1;transform:translateY(0)}
+.tip::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:12px 12px 0 0;
+  background:linear-gradient(90deg,var(--pink),var(--blue))}
+.nm.has-desc{text-decoration:underline dotted;text-decoration-color:rgba(255,255,255,.22);text-underline-offset:3px;cursor:help}
+
+/* ---------- item edit / delete tools ---------- */
+.item-tools{display:inline-flex;gap:2px;opacity:0;transition:opacity .15s ease}
+.item:hover .item-tools{opacity:1}
+.item-mini{appearance:none;border:0;background:transparent;color:var(--faint);width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;font-size:15px;line-height:1}
+.item-mini.edit:hover{color:var(--blue);background:rgba(47,155,255,.14)}
+.item-mini.del:hover{color:var(--pink);background:rgba(255,46,131,.14)}
+
+/* ---------- entry modal fields ---------- */
+.fld-label{display:block;font-size:12px;font-weight:600;color:var(--dim);margin:0 0 6px;letter-spacing:.02em}
+.fld-label .opt{color:var(--faint);font-weight:400}
+.modal-input.modal-area{resize:vertical;min-height:64px;margin-bottom:18px;font-family:inherit;line-height:1.45}
+
+/* ---------- tried-it button ---------- */
+.btn.try{border-color:transparent;background:linear-gradient(96deg,var(--blue),var(--violet));color:#06060b}
+.btn.try:hover{filter:brightness(1.07);background:linear-gradient(96deg,var(--blue),var(--violet))}
+
+/* ---------- tried-it overlay ---------- */
+.overlay{position:fixed;inset:0;background:rgba(5,5,9,.74);backdrop-filter:blur(5px);z-index:60;
+  display:grid;place-items:center;padding:18px;opacity:0;animation:fade .15s ease forwards}
+.sheet{background:var(--bg);border:1px solid var(--line2);border-radius:20px;width:min(680px,100%);max-height:88vh;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 100px -24px rgba(0,0,0,.8)}
+.sheet-head{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+.sheet-titles{flex:1 1 auto}
+.sheet-head h2{font-family:"Syne",sans-serif;margin:0;font-size:24px;letter-spacing:-.01em;
+  background:linear-gradient(96deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sheet-sub{color:var(--dim);font-size:13px;margin:5px 0 0}
+.sheet-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.sheet-search{flex:1 1 150px;max-width:260px}
+.seg.small .seg-btn{padding:6px 12px;font-size:12.5px}
+.tl-progress{color:var(--dim);font-size:13px}
+.tl-progress b{color:var(--text)}
+.sheet-body{overflow-y:auto;padding:8px 16px 18px}
+.tl-cat{margin-top:12px}
+.tl-cat-h{font-family:"Syne",sans-serif;font-weight:700;font-size:13px;color:var(--dim);letter-spacing:.05em;
+  text-transform:uppercase;padding:7px 6px;position:sticky;top:0;background:var(--bg);z-index:1}
+.tl-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;appearance:none;border:0;background:transparent;
+  color:var(--text);font:inherit;font-size:14.5px;padding:9px 8px;border-radius:9px;cursor:pointer}
+.tl-row:hover{background:var(--surface2)}
+.tl-box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);position:relative;transition:all .15s ease}
+.tl-row:hover .tl-box{border-color:var(--blue)}
+.tl-row.on .tl-box{background:linear-gradient(120deg,var(--pink),var(--blue));border-color:transparent;box-shadow:0 0 12px -3px var(--pink)}
+.tl-row.on .tl-box::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+  border:solid #06060b;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.tl-row.on .tl-name{color:var(--dim)}
+
+/* ---------- version / changelog ---------- */
+.version{margin:26px auto 0;text-align:center;color:var(--faint);font-size:12px}
+.vtag{display:inline-block;font-weight:600;color:var(--dim);letter-spacing:.02em;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.changelog{max-width:520px;margin:12px auto 0;text-align:left}
+.changelog summary{cursor:pointer;color:var(--faint);font-size:12px;text-align:center;list-style:none;user-select:none}
+.changelog summary::-webkit-details-marker{display:none}
+.changelog summary:hover{color:var(--dim)}
+.changelog ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.changelog li{font-size:12.5px;color:var(--faint);line-height:1.5;padding-left:15px;position:relative}
+.changelog li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(120deg,var(--pink),var(--blue))}
+.changelog li b{color:var(--dim);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="decor" aria-hidden="true">
+    <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="kbBall" cx="36%" cy="30%" r="78%">
+          <stop offset="0%" stop-color="#ff8f8f"/>
+          <stop offset="42%" stop-color="#ff3d46"/>
+          <stop offset="100%" stop-color="#a91626"/>
+        </radialGradient>
+        <linearGradient id="kbStrap" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#43434f"/>
+          <stop offset="1" stop-color="#191920"/>
+        </linearGradient>
+        <linearGradient id="kbMetal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e6e6ee"/>
+          <stop offset="0.5" stop-color="#9a9aa8"/>
+          <stop offset="1" stop-color="#5c5c68"/>
+        </linearGradient>
+        <linearGradient id="kbIce" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stop-color="#e8f9ff" stop-opacity="0.92"/>
+          <stop offset="1" stop-color="#74c4ff" stop-opacity="0.82"/>
+        </linearGradient>
+        <filter id="kbSoft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.4"/>
+        </filter>
+      </defs>
+      <g transform="rotate(-6 80 64)">
+        <ellipse cx="84" cy="96" rx="48" ry="7" fill="#000" opacity="0.32" filter="url(#kbSoft)"/>
+        <path d="M56 65 C 42 58, 30 65, 13 60" stroke="url(#kbStrap)" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M100 65 C 117 58, 129 66, 141 60" stroke="url(#kbStrap)" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M56 65 C 42 58, 30 65, 13 60" stroke="#6f6f7d" stroke-width="1.1" stroke-dasharray="3 3.5" fill="none" opacity="0.65"/>
+        <path d="M100 65 C 117 58, 129 66, 141 60" stroke="#6f6f7d" stroke-width="1.1" stroke-dasharray="3 3.5" fill="none" opacity="0.65"/>
+        <ellipse cx="22" cy="61" rx="2.1" ry="2.6" fill="#0c0c10"/>
+        <ellipse cx="31" cy="62.5" rx="2.1" ry="2.6" fill="#0c0c10"/>
+        <rect x="133" y="52" width="13" height="17" rx="3.5" fill="url(#kbMetal)" stroke="#6a6a76" stroke-width="0.8"/>
+        <rect x="138.5" y="55" width="2" height="11" rx="1" fill="#4a4a55"/>
+        <circle cx="78" cy="64" r="24" fill="url(#kbBall)" stroke="#7e1422" stroke-width="1"/>
+        <ellipse cx="69" cy="54" rx="8.5" ry="5.5" fill="#fff" opacity="0.5" transform="rotate(-28 69 54)"/>
+        <circle cx="86" cy="73" r="2.4" fill="#fff" opacity="0.35"/>
+      </g>
+      <g>
+        <ellipse cx="188" cy="110" rx="33" ry="6.5" fill="#9bd9ff" opacity="0.32" filter="url(#kbSoft)"/>
+        <rect x="164" y="57" width="48" height="49" rx="13" ry="17" fill="url(#kbIce)" stroke="#cdeeff" stroke-width="1.2"/>
+        <path d="M171 64 Q 188 55 205 64 Q 209 71 203 77 Q 188 70 173 77 Q 167 71 171 64 Z" fill="#f0fbff" opacity="0.55"/>
+        <path d="M188 70 L 188 100" stroke="#bfeaff" stroke-width="1" opacity="0.32"/>
+        <path d="M188 84 L 206 75" stroke="#bfeaff" stroke-width="1" opacity="0.28"/>
+        <rect x="171" y="70" width="7" height="20" rx="3.5" fill="#ffffff" opacity="0.5" transform="rotate(16 174 80)"/>
+        <path d="M176 104 q 3.5 11 7 0 z" fill="#bfe8ff" opacity="0.8"/>
+        <circle cx="216" cy="92" r="2.6" fill="#dff6ff" opacity="0.75"/>
+        <circle cx="160" cy="96" r="2" fill="#dff6ff" opacity="0.7"/>
+        <circle cx="200" cy="112" r="2.3" fill="#bfe8ff" opacity="0.6"/>
+      </g>
+    </svg>
+  </div>
+
+  <header>
+    <h1 class="brand">Kink Bonding</h1>
+    <p class="tagline">A private kink &amp; intimacy checklist. Mark how you feel about <b>giving</b> and <b>receiving</b> each thing, fill out a sheet for <b>you</b> and your <b>partner</b>, then switch to <b>Compare</b>. Everything stays on this device.</p>
+  </header>
+
+  <div class="legend" id="legend">
+    <span class="legend-title">Rate it</span>
+    <span class="legend-item"><span class="sw love"></span>Love it</span>
+    <span class="legend-item"><span class="sw like"></span>Like</span>
+    <span class="legend-item"><span class="sw interested"></span>Interested</span>
+    <span class="legend-item"><span class="sw no"></span>No / hard limit</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="seg" id="seg" role="tablist" aria-label="Whose sheet">
+      <button class="seg-btn active" data-person="me" role="tab">You</button>
+      <button class="seg-btn" data-person="partner" role="tab">Partner</button>
+      <button class="seg-btn" data-person="compare" role="tab">Compare</button>
+    </div>
+    <button class="btn try" id="triedBtn"><span class="ic">✓</span> Tried-it list</button>
+    <span class="spacer"></span>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="search" type="text" placeholder="Search kinks…" autocomplete="off" spellcheck="false">
+      <button class="clear" id="searchClear" title="Clear" hidden>×</button>
+    </label>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn primary" id="addCat"><span class="ic">＋</span> Add category</button>
+    <button class="btn ghost" id="expandAll">Expand all</button>
+    <button class="btn ghost" id="collapseAll">Collapse all</button>
+    <span class="spacer"></span>
+    <button class="btn" id="exportBtn"><span class="ic">↧</span> Export</button>
+    <button class="btn" id="importBtn"><span class="ic">↥</span> Import</button>
+    <button class="btn ghost" id="resetBtn">Reset</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+
+  <div class="statline" id="stats"></div>
+
+  <main id="list"></main>
+
+  <p class="foot">
+    Nothing here is uploaded or logged — your sheet lives only in this browser. Use <b>Export</b> to back it up or hand a copy to a partner.<br>
+    Talk it through, set your limits, and play safe.
+  </p>
+
+  <div class="version">
+    <span class="vtag">Kink Bonding · v1.2</span>
+    <details class="changelog">
+      <summary>Changelog</summary>
+      <ul>
+        <li><b>v1.2</b> — Every kink now shows a friendly description on hover, and you can write your own when adding or editing an entry (✎). New “Tried-it list” button opens a checklist of every kink — custom ones included — to tick off what you've done. It saves automatically and downloads as a file.</li>
+        <li><b>v1.1</b> — Renamed the app to “Kink Bonding”. Added this version line &amp; changelog. Added a ball gag and a melting ice cube resting in the top-right corner.</li>
+        <li><b>v1.0</b> — Initial release: full kink list with a giving / receiving split on every category, You / Partner / Compare sheets, add &amp; remove categories and entries, search, and JSON export / import.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Kink Bonding — single-file kink/intimacy checklist
+   Data model lives entirely on-device (localStorage + JSON).
+   ============================================================ */
+
+const STORE_KEY = "tryst.v1";
+const ORDER  = ["love","like","interested","no"];
+const LABELS = {love:"Love it", like:"Like", interested:"Interested", no:"No"};
+
+/* friendly, kink-positive blurb for each seeded entry (shown on hover) */
+const DESC = {
+"Romance / affection":"Candlelit, butterflies-in-the-stomach tenderness — the warm, gooey closeness that sets the whole mood.",
+"Hugging":"Full-body squeezes that melt the tension and say 'I've got you' without a single word.",
+"Kissing (body)":"Trailing kisses across shoulders, necks and tummies — mapping a partner one happy shiver at a time.",
+"Kissing (mouth)":"Slow, deep, breathless make-outs — the spark everything else gets to build on.",
+"Spooning":"Curling up big-spoon / little-spoon for cozy, skin-warm closeness (and maybe a little wandering).",
+"Using real names":"Dropping the pet names for real ones — grounding, intimate and surprisingly hot.",
+"Sleepover":"Staying tangled up all night — pillow talk, lazy mornings, the whole dreamy package.",
+"Clothed sex":"Keeping clothes (mostly) on for the urgent, can't-wait, just-shove-it-aside kind of heat.",
+"Lingerie":"Lace, silk and straps that turn getting undressed into the main event.",
+"Stockings":"Thigh-highs and that little gasp when they peek out — classic, teasing elegance.",
+"Heels":"The posture, the click, the attitude — heels as pure confident swagger.",
+"Leather":"Creak, scent and shine — instant dressed-to-thrill, take-charge energy.",
+"Latex":"Second-skin shine hugging every curve — bold, glossy and impossible to ignore.",
+"Uniform":"Authority-figure cosplay — pick the role, wear the look, play the part.",
+"Cosplay":"Dressing up as a character or fantasy and fully committing to the scene.",
+"Cross-dressing":"Swapping wardrobes for the fun, freedom and flutter of a whole different look.",
+"Formal clothing":"Black-tie polish — and the slow, deliberate thrill of undoing all that finery.",
+"You + 1 male":"A threesome fantasy that adds one more guy to the mix.",
+"You + 1 female":"A threesome fantasy with an extra lady joining the fun.",
+"You + 1 male, 1 female":"Foursome-energy fantasy — one of each to share the spotlight.",
+"You + 2 males":"Two guys, all eyes on you — a long-running favourite fantasy.",
+"You + 2 females":"Two women joining in for a playful group scene.",
+"Orgy setting":"Big, anything-goes group play — a tangle of bodies and zero shortage of hands.",
+"Handjobs / fingering":"Skilled hands doing all the talking — teasing, building and reading every reaction.",
+"Blowjobs":"Eager, attentive oral on him — pace, eye contact and enthusiasm doing the magic.",
+"Deep throating":"Taking it deep — an advanced, intense move that's all about trust and control.",
+"Swallowing":"Finishing what you started and swallowing — the ultimate 'all in' flourish.",
+"Facials":"Finishing across the face — a bold, claiming, very visual grand finale.",
+"Cunnilingus":"Devoted oral on her — slow circles, patient teasing and listening for the gasp.",
+"Face-sitting":"Settling over a partner's mouth and letting them worship from below — powerful and playful.",
+"Edging":"Riding right up to the brink again and again, then backing off — torture in the very best way.",
+"Teasing":"Almost, but not quite — the slow-burn art of making them beg for more.",
+"Stripping / disrobing":"A slow, deliberate reveal that turns undressing into a whole show.",
+"Mutual masturbation":"Touching yourselves side by side, watching and being watched — intimate and electric.",
+"Self-humiliation":"Playfully putting yourself on display or down a peg for a partner's delight — submissive theatre.",
+"Penetration":"The classic main-event connection, however the two of you like it best.",
+"Strap-on":"Harness up — pegging and strap play that flips the script deliciously.",
+"Barebacking":"Skin-on-skin with nothing between — thrilling closeness that only works with trust, testing and a clear yes.",
+"Tantric / yoni":"Slow, breath-synced, eye-locked connection — sensual and almost meditative.",
+"Fingering":"Curling, exploring fingers finding all the right spots.",
+"Object insertion":"Playing with toys or safe objects for new sensations and fuller fun.",
+"Fisting":"Taking a whole hand — an advanced, go-slow, trust-everything kind of stretch.",
+"Free-hanging / love swings":"A suspended swing for weightless, gravity-defying angles and easy fun.",
+"Up against walls":"Pinned to the wall — spontaneous, urgent, knees-go-weak energy.",
+"69":"Giving and receiving oral at the same time — mutual, simultaneous bliss.",
+"Rope / chain suspension":"Lifted and tied in mid-air — dramatic rope artistry that demands real skill.",
+"Unseen actor":"Hands and sensation from a partner you can't see — mystery turns up the volume.",
+"Stealth penetration":"The sneaky, slipped-in surprise (agreed in advance) — cheeky and thrilling.",
+"Anal teasing / threats":"Playful 'maybe I will, maybe I won't' back-door teasing and sweet anticipation.",
+"Anal toys / plugging":"Plugs and toys for a pleasantly full, buzzing kind of fun.",
+"Anal sex / pegging":"Back-door play, giving or receiving — go slow, lube up, enjoy.",
+"Rimming":"Oral attention to the rear — taboo, intimate and surprisingly tender.",
+"Double penetration":"Filled in two places at once — an intense, ambitious crowd-pleaser.",
+"Anal fisting":"The most advanced back-door play — patience, lube and total trust required.",
+"Gag":"A gag to muffle and quiet — silenced, vulnerable and very much at their mercy.",
+"Collar":"Buckling on a collar to claim and be claimed — a powerful little symbol of belonging.",
+"Leash":"Clip a lead to that collar and be led — playful, pet-like power exchange.",
+"Rope bondage":"Artful rope tying you up pretty and helpless — equal parts craft and kink.",
+"Mitts":"Padded mitts that turn hands into useless little paws — adorable and helpless.",
+"Cuffs":"Wrists (and ankles) locked down for instant 'you're not going anywhere'.",
+"Wall / cross mounting":"Spread and secured to a wall or cross — beautifully on display and immobile.",
+"Stockades":"Head and hands clamped in a pillory — comically and deliciously stuck.",
+"Chastity gear":"Locking away access and handing over the key — sweet, frustrating denial.",
+"Encasement":"Wrapped up snug and fully restrained — cocooned and gloriously stuck.",
+"Blindfolds":"Cut the sight and every other touch lights up twice as bright.",
+"Sensory deprivation":"Mute sight and sound to float in anticipation — every sensation magnified.",
+"Dildos":"Classic shaft-shaped toys for solo or partner fun, any size you fancy.",
+"Plugs":"Tapered plugs that sit snug for a full, buzzing little secret.",
+"Vibrators":"Buzzy little powerhouses that find the spot and happily stay there.",
+"Magic wands":"The legendary rumble — broad, strong vibration that means business.",
+"Sybians":"A ride-on powerhouse toy for hands-free, knee-buckling intensity.",
+"Sex machines":"Set the pace and let the machine do the work — relentless and hands-free.",
+"Dominant / submissive":"One leads, one follows — the beating heart of power exchange.",
+"Domestic servitude":"Service with devotion — chores, rituals and 'yes, please' as a love language.",
+"Master / slave (M/s)":"A deeper, total power-exchange dynamic built on trust and clear rules.",
+"DD/lg, MD/lb":"Caregiver-and-cared-for roleplay — nurturing, structured, cozy power exchange (adults only).",
+"Discipline":"Rules, expectations and 'consequences' — structure that's secretly a major turn-on.",
+"Begging":"Earning it by asking nicely (or desperately) — surrender that sounds oh-so sweet.",
+"Forced orgasm":"Pushed over the edge whether you're 'ready' or not — overwhelming, and fully pre-agreed.",
+"Orgasm control":"Someone else holds the keys to your finish — exquisite, bossy fun.",
+"Orgasm denial":"Kept right on the edge and told 'not yet' — frustration as foreplay.",
+"Glory hole":"Anonymous play through a wall — pure mystery and faceless thrill.",
+"Humiliation":"Playful teasing and blushing 'embarrassment' that both of you secretly adore.",
+"Exhibitionism":"The rush of being watched — showing off for an audience of one or many.",
+"Voyeurism":"The delicious thrill of watching others (consensually) get it on.",
+"Medical":"Doctor's-office roleplay — gloves, 'examinations' and crisp authority play.",
+"Pet play (soft)":"Slipping into a cute animal headspace — ears, nuzzles and playful obedience.",
+"Pet play (hard)":"A deeper dive into pet roles — training, gear and full commitment.",
+"Human furniture":"Becoming a footstool or table — stillness, service and objectification play.",
+"Human auction / appraisal":"Being shown off, bid on and 'won' — theatrical objectification fun.",
+"Slave training":"Roleplayed 'training' into obedience — rituals, rewards and devotion.",
+"Interrogation":"Captor-and-captive questioning scene — tension, resistance and 'talk!' drama.",
+"Gangbang":"One lucky centre of attention and a whole enthusiastic group — a big shared fantasy.",
+"Kidnapping (roleplay)":"A pre-scripted 'abduction' scene — adrenaline and capture fantasy, fully agreed.",
+"Sleep play":"Pretend-asleep roleplay where a partner gently 'takes over' — staged and pre-agreed.",
+"Hypnotism":"Playful 'you're under my spell' suggestion play — trance theatre and mind games.",
+"Unaware / free use":"An agreed 'available anytime' dynamic — casual access as an ongoing game.",
+"Fake public use":"Pretend-public thrills in a private space — all the risk-buzz, none of the audience.",
+"Practical sex ed":"Playful 'let me teach you' roleplay — show-and-tell with a wink.",
+"Incest (roleplay)":"Taboo family-roleplay for the forbidden thrill — acted out by unrelated, consenting adults.",
+"Age play":"A playful age-gap roleplay — nurturing caregiver energy meets cozy looked-after vibes, strictly between adults.",
+"Non-con / CNC":"Consensual non-consent — a resistance scene planned in advance, with safewords and an enthusiastic yes underneath.",
+"Necrophilia (roleplay)":"The play-dead fantasy — one partner lies perfectly still while the other leads. Pure staged theatre.",
+"Cheating":"Forbidden-affair roleplay — the sneaky 'we shouldn't' thrill, all within your own relationship.",
+"Public play (real)":"The real rush of maybe-getting-caught — exhilarating, but mind the law and never involve anyone who hasn't agreed.",
+"Futanari":"A fantasy aesthetic mixing feminine looks with extra anatomy — popular in art and roleplay.",
+"Furry":"Anthropomorphic animal characters and personas — expressive, costumed and community-loved.",
+"Transformation":"Roleplay where one character 'becomes' another — body-swaps and magical makeovers.",
+"Tentacles":"Playful many-limbed fantasy creatures — a cheeky staple of fantasy erotica.",
+"Monster / beast":"Fantastical creature roleplay — claws, growls and otherworldly partners.",
+"Alien":"Out-of-this-world encounter fantasy — strange, curious, sci-fi seduction.",
+"Blood":"Edgy, primal blood play for the dramatic — advanced territory that calls for real safety knowledge.",
+"Watersports":"Golden-shower play — taboo, warm and surprisingly intimate for fans of it.",
+"Scat":"The most extreme messy play — niche and devoted, with major hygiene homework attached.",
+"Cum play":"Savouring the finish — playing with, sharing or showing off the grand finale.",
+"Genital worship":"Lavishing adoring attention down there — devotion as the entire point.",
+"Ass worship":"Hands, lips and praise all focused on the booty — cheeky reverence.",
+"Foot play":"Toes, soles and arches getting loving attention — a classic, ticklish favourite.",
+"Tickling":"Giggly, squirmy, can't-escape tickle play — light-hearted and surprisingly intense.",
+"Sensation play":"Feathers, ice, silk, scratchy textures — a whole buffet of surprises for the skin.",
+"Electro stimulation":"Tingly, buzzy electric play for zappy little jolts — start low, go slow.",
+"Breath play":"Playing with breath and a floaty, lightheaded rush — a serious-risk thrill, so learn the safety inside out first.",
+"Light pain":"Gentle nips, scratches and swats — just enough sting to wake everything up.",
+"Heavy pain":"Intensity turned way up for serious masochists — earned, negotiated and savoured.",
+"Hickies":"Love bites that leave a little proof — a cheeky mark of a very good time.",
+"Nipple clamps":"A pinchy little bite on the nipples — sharp going on, dizzy coming off.",
+"Clothespins / zip-strips":"Pegs and pinch-strips placed for sting now and a wicked rush when they're pulled.",
+"Body slapping":"Open-handed swats across the body — thuddy, warming and rhythmic.",
+"Facial slapping":"A controlled face-slap for the dominant rush — trust-heavy and fully pre-agreed.",
+"Spanking":"The crowd favourite — a warm, rhythmic, hands-on smack on the behind.",
+"Caning":"Crisp, stripey cane strokes for sharp, precise sting — a connoisseur's pain.",
+"Flogging":"The thud and rhythm of falling tails — meditative for some, intense for all.",
+"Beatings":"Heavier, sustained impact for those who crave the deep end (carefully).",
+"Whips":"The crack and bite of a whip — dramatic, loud and skill-demanding.",
+"Paddles":"Broad, thuddy paddle smacks for serious warmth across the cheeks.",
+"Genital slapping":"Light, precise taps to sensitive bits — sharp, surprising and very advanced.",
+"Genital torture":"Intense sensation play on the most sensitive parts — strictly expert-level, carefully negotiated.",
+"Breast torture":"Pinching, clamping and squeezing the chest — sharp sensation for those who love it.",
+"Hot wax":"Drizzling warm candle wax for a dripping, gasp-inducing heat (low-temp candles, please).",
+"Scratching":"Nails dragged down the back and beyond — primal, marking and oh-so satisfying.",
+"Biting":"Teeth on skin from love-nibbles to firmer bites — animalistic and intimate.",
+"Burning (fire play)":"Quick licks of flame whisked across the skin for a daring heat — pro-level edge play only.",
+"Knife / blood play":"A cold blade traced over skin for spine-tingling intensity — heavy edge play that rewards real know-how.",
+"Sounding":"Slim toys for urethral play — a niche, intense sensation that demands sterile, careful, well-researched technique.",
+"Bruising (short-lasting)":"Marks that bloom and fade within days — a temporary badge of a great scene.",
+"Markings (long-lasting)":"Longer-lasting marks worn with pride — a lingering reminder of all the fun."
+};
+
+/* ---- starter list (adapted; every item gets giving + receiving) ---- */
+const SEED = [
+  ["Intimacy", ["Romance / affection","Hugging","Kissing (body)","Kissing (mouth)","Spooning","Using real names","Sleepover"]],
+  ["Clothing", ["Clothed sex","Lingerie","Stockings","Heels","Leather","Latex","Uniform","Cosplay","Cross-dressing","Formal clothing"]],
+  ["Groupings", ["You + 1 male","You + 1 female","You + 1 male, 1 female","You + 2 males","You + 2 females","Orgy setting"]],
+  ["General", ["Handjobs / fingering","Blowjobs","Deep throating","Swallowing","Facials","Cunnilingus","Face-sitting","Edging","Teasing","Stripping / disrobing","Mutual masturbation","Self-humiliation"]],
+  ["Penetration", ["Penetration","Strap-on","Barebacking","Tantric / yoni","Fingering","Object insertion","Fisting"]],
+  ["Special positions", ["Free-hanging / love swings","Up against walls","69","Rope / chain suspension","Unseen actor","Stealth penetration"]],
+  ["Butt stuff", ["Anal teasing / threats","Anal toys / plugging","Anal sex / pegging","Rimming","Double penetration","Anal fisting"]],
+  ["Restrictive", ["Gag","Collar","Leash","Rope bondage","Mitts","Cuffs","Wall / cross mounting","Stockades","Chastity gear","Encasement","Blindfolds","Sensory deprivation"]],
+  ["Toys", ["Dildos","Plugs","Vibrators","Magic wands","Sybians","Sex machines"]],
+  ["Domination", ["Dominant / submissive","Domestic servitude","Master / slave (M/s)","DD/lg, MD/lb","Discipline","Begging","Forced orgasm","Orgasm control","Orgasm denial"]],
+  ["Scenarios", ["Glory hole","Humiliation","Exhibitionism","Voyeurism","Medical","Pet play (soft)","Pet play (hard)","Human furniture","Human auction / appraisal","Slave training","Interrogation","Gangbang","Kidnapping (roleplay)","Sleep play","Hypnotism","Unaware / free use","Fake public use","Practical sex ed"]],
+  ["Taboo scenarios", ["Incest (roleplay)","Age play","Non-con / CNC","Necrophilia (roleplay)","Cheating","Public play (real)"]],
+  ["Surrealism", ["Futanari","Furry","Transformation","Tentacles","Monster / beast","Alien"]],
+  ["Fluids", ["Blood","Watersports","Scat","Cum play"]],
+  ["Touch & stimulation", ["Genital worship","Ass worship","Foot play","Tickling","Sensation play","Electro stimulation","Breath play"]],
+  ["Pain", ["Light pain","Heavy pain","Hickies","Nipple clamps","Clothespins / zip-strips","Body slapping","Facial slapping","Spanking","Caning","Flogging","Beatings","Whips","Paddles","Genital slapping","Genital torture","Breast torture","Hot wax","Scratching","Biting","Burning (fire play)","Knife / blood play","Sounding","Bruising (short-lasting)","Markings (long-lasting)"]]
+];
+
+/* ---------- utilities ---------- */
+let _n = 0;
+function uid(p){
+  if (window.crypto && crypto.randomUUID) return p + crypto.randomUUID().slice(0,8);
+  return p + Date.now().toString(36) + (_n++).toString(36);
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* ---------- state ---------- */
+let state = load() || seedState();
+
+function seedState(){
+  return {
+    v:1,
+    person:"me",
+    categories: SEED.map(([name, items]) => ({
+      id: uid("c_"),
+      name,
+      collapsed:false,
+      items: items.map(n => ({ id: uid("i_"), name:n, desc: DESC[n] || "" }))
+    })),
+    ratings:{},  // ratings[itemId] = { me:{giving,receiving}, partner:{giving,receiving} }
+    tried:{}     // tried[itemId] = true
+  };
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.categories)) return null;
+    s.ratings = s.ratings || {};
+    s.tried = s.tried || {};
+    s.person = s.person || "me";
+    for(const c of s.categories){ for(const it of (c.items || [])){ if(it.desc === undefined) it.desc = DESC[it.name] || ""; } }
+    return s;
+  }catch(e){ return null; }
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){ /* private mode / preview: app still works for this session */ }
+}
+
+/* ---------- rating helpers ---------- */
+function getR(itemId, person, dir){
+  const r = state.ratings[itemId];
+  return (r && r[person] && r[person][dir]) || null;
+}
+function setR(itemId, person, dir, val){
+  let r = state.ratings[itemId] || (state.ratings[itemId] = {});
+  let p = r[person] || (r[person] = {});
+  if(val) p[dir] = val; else delete p[dir];
+  if(!p.giving && !p.receiving) delete r[person];
+  if(!r.me && !r.partner) delete state.ratings[itemId];
+  save();
+}
+
+/* ---------- rendering ---------- */
+const listEl   = document.getElementById("list");
+const statsEl  = document.getElementById("stats");
+let filter = "";
+
+function rateGroup(itemId, person, dir){
+  const cur = getR(itemId, person, dir);
+  let b = `<div class="rate" data-item="${itemId}" data-person="${person}" data-dir="${dir}">`;
+  for(const k of ORDER){
+    const on = cur === k ? " on" : "";
+    b += `<button class="sw ${k}${on}" data-val="${k}" role="radio" aria-checked="${cur===k}" aria-label="${LABELS[k]}" title="${LABELS[k]}"></button>`;
+  }
+  return b + "</div>";
+}
+
+function itemRow(item, person){
+  const hasDesc = item.desc ? " has-desc" : "";
+  return `
+  <div class="item" data-item="${item.id}">
+    <div class="item-name">
+      <span class="nm${hasDesc}" data-tip data-rename="item" data-id="${item.id}">${esc(item.name)}</span>
+      <span class="item-tools">
+        <button class="item-mini edit" data-edit="item" data-id="${item.id}" title="Edit name & description" aria-label="Edit ${esc(item.name)}">✎</button>
+        <button class="item-mini del" data-del="item" data-id="${item.id}" title="Remove" aria-label="Remove ${esc(item.name)}">×</button>
+      </span>
+    </div>
+    <div class="dirs">
+      <div class="dir"><span class="dir-label">Giving</span>${rateGroup(item.id, person, "giving")}</div>
+      <div class="dir"><span class="dir-label">Receiving</span>${rateGroup(item.id, person, "receiving")}</div>
+    </div>
+  </div>`;
+}
+
+function pill(itemId, dir){
+  const v = getR(itemId, dir.person, dir.k);
+  if(!v) return `<span class="pill empty">—</span>`;
+  return `<span class="pill ${v}">${LABELS[v]}</span>`;
+}
+
+function compareRow(item){
+  const cells = (person) => `
+    <div class="cmp-who">${person==="me"?"You":"Partner"}</div>
+    ${pill(item.id,{person,k:"giving"})}
+    ${pill(item.id,{person,k:"receiving"})}`;
+
+  // signals
+  const both = (dir,val) => getR(item.id,"me",dir)===val && getR(item.id,"partner",dir)===val;
+  const spark = both("giving","love") || both("receiving","love");
+  const anyNo = ["giving","receiving"].some(d => getR(item.id,"me",d)==="no" || getR(item.id,"partner",d)==="no");
+
+  let badges = "";
+  if(spark) badges += `<span class="badge spark">♥ mutual favourite</span>`;
+  if(anyNo) badges += `<span class="badge limit">🔒 a limit here</span>`;
+
+  return `
+  <div class="cmp-item${spark?" has-spark":""}" data-item="${item.id}">
+    <div class="cmp-name"><span class="nm${item.desc?" has-desc":""}" data-tip data-id="${item.id}">${esc(item.name)}</span>${badges}</div>
+    <div class="cmp-grid">
+      <div class="cmp-h"></div><div class="cmp-h">Giving</div><div class="cmp-h">Receiving</div>
+      ${cells("me")}
+      ${cells("partner")}
+    </div>
+  </div>`;
+}
+
+function categoryBlock(cat){
+  const person = state.person;
+  const compare = person === "compare";
+  const visible = filter
+    ? cat.items.filter(it => it.name.toLowerCase().includes(filter))
+    : cat.items;
+
+  if(filter && visible.length === 0) return "";
+
+  let inner;
+  if(visible.length === 0){
+    inner = `<div class="empty-cat">No entries yet — use the ＋ to add one.</div>`;
+  }else{
+    inner = visible.map(it => compare ? compareRow(it) : itemRow(it, person)).join("");
+  }
+
+  return `
+  <section class="cat${cat.collapsed?" collapsed":""}" data-cat="${cat.id}">
+    <div class="cat-head" data-toggle="${cat.id}">
+      <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+      <h2 class="cat-title"><span class="nm" data-rename="cat" data-id="${cat.id}" title="Double-click to rename">${esc(cat.name)}</span></h2>
+      <span class="cat-count">${cat.items.length}</span>
+      <div class="cat-actions">
+        <button class="iconbtn add" data-add="${cat.id}" title="Add entry">＋</button>
+        <button class="iconbtn del" data-delcat="${cat.id}" title="Delete category">🗑</button>
+      </div>
+    </div>
+    <div class="items">${inner}</div>
+  </section>`;
+}
+
+function render(){
+  hideTip();
+  if(state.categories.length === 0){
+    listEl.innerHTML = `<div class="empty-cat" style="text-align:center;padding:40px">No categories yet. Hit <b>Add category</b> to start your sheet.</div>`;
+  }else{
+    const html = state.categories.map(categoryBlock).join("");
+    listEl.innerHTML = html || `<div class="empty-cat" style="text-align:center;padding:30px">No matches for “${esc(filter)}”.</div>`;
+  }
+  renderStats();
+}
+
+function renderStats(){
+  let items = 0, you = 0, partner = 0, sparks = 0;
+  for(const c of state.categories){
+    for(const it of c.items){
+      items++;
+      if(getR(it.id,"me","giving")||getR(it.id,"me","receiving")) you++;
+      if(getR(it.id,"partner","giving")||getR(it.id,"partner","receiving")) partner++;
+      const both=(d,v)=>getR(it.id,"me",d)===v&&getR(it.id,"partner",d)===v;
+      if(both("giving","love")||both("receiving","love")) sparks++;
+    }
+  }
+  statsEl.innerHTML =
+    `<span><b>${items}</b> kinks</span>` +
+    `<span>You rated <b>${you}</b></span>` +
+    `<span>Partner rated <b>${partner}</b></span>` +
+    (sparks?`<span style="color:var(--pink)">♥ <b style="color:var(--pink)">${sparks}</b> mutual favourites</span>`:``);
+}
+
+/* ---------- interactions (event delegation) ---------- */
+listEl.addEventListener("click", (e) => {
+  // rating swatch
+  const sw = e.target.closest(".sw");
+  if(sw && sw.parentElement.classList.contains("rate")){
+    const grp = sw.parentElement;
+    const { item, person, dir } = grp.dataset;
+    const val = sw.dataset.val;
+    const cur = getR(item, person, dir);
+    const next = cur === val ? null : val;
+    setR(item, person, dir, next);
+    grp.querySelectorAll(".sw").forEach(b => {
+      const on = b.dataset.val === next;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on);
+    });
+    renderStats();
+    return;
+  }
+
+  // collapse / expand
+  const tg = e.target.closest("[data-toggle]");
+  if(tg && !e.target.closest(".cat-actions") && !e.target.closest("[data-rename]")){
+    const cat = state.categories.find(c => c.id === tg.dataset.toggle);
+    if(cat){ cat.collapsed = !cat.collapsed; save();
+      tg.closest(".cat").classList.toggle("collapsed", cat.collapsed); }
+    return;
+  }
+
+  // add entry
+  const add = e.target.closest("[data-add]");
+  if(add){ addEntry(add.dataset.add); return; }
+
+  // edit entry (name + description)
+  const ed = e.target.closest("[data-edit='item']");
+  if(ed){ editEntry(ed.dataset.id); return; }
+
+  // delete entry
+  const del = e.target.closest("[data-del='item']");
+  if(del){ deleteEntry(del.dataset.id); return; }
+
+  // delete category
+  const dc = e.target.closest("[data-delcat]");
+  if(dc){ deleteCategory(dc.dataset.delcat); return; }
+});
+
+// double-click to rename (category or entry)
+listEl.addEventListener("dblclick", (e) => {
+  const nm = e.target.closest("[data-rename]");
+  if(nm) startRename(nm);
+});
+
+/* ---------- hover descriptions ---------- */
+const tipEl = document.createElement("div");
+tipEl.className = "tip";
+tipEl.setAttribute("role", "tooltip");
+document.body.appendChild(tipEl);
+let tipFor = null;
+
+function showTip(text, el){
+  tipEl.textContent = text;
+  tipEl.classList.add("show");
+  const r = el.getBoundingClientRect();
+  const tr = tipEl.getBoundingClientRect();
+  let top = r.top - tr.height - 9;
+  if(top < 8) top = r.bottom + 9;
+  let left = r.left + r.width / 2 - tr.width / 2;
+  left = Math.max(8, Math.min(left, window.innerWidth - tr.width - 8));
+  tipEl.style.top = top + "px";
+  tipEl.style.left = left + "px";
+}
+function hideTip(){ tipEl.classList.remove("show"); tipFor = null; }
+
+listEl.addEventListener("mouseover", (e) => {
+  const t = e.target.closest("[data-tip]");
+  if(!t || t === tipFor) return;
+  tipFor = t;
+  const it = findItem(t.dataset.id);
+  const d = it && it.desc;
+  if(d) showTip(d, t); else hideTip();
+});
+listEl.addEventListener("mouseout", (e) => {
+  const t = e.target.closest("[data-tip]");
+  if(!t) return;
+  if(e.relatedTarget && t.contains(e.relatedTarget)) return;
+  hideTip();
+});
+window.addEventListener("scroll", hideTip, true);
+window.addEventListener("resize", hideTip);
+
+function startRename(nm){
+  const kind = nm.dataset.rename, id = nm.dataset.id;
+  const obj = kind === "cat"
+    ? state.categories.find(c => c.id === id)
+    : findItem(id);
+  if(!obj) return;
+  const input = document.createElement("input");
+  input.className = "rename-input";
+  input.value = obj.name;
+  nm.replaceWith(input);
+  input.focus(); input.select();
+  const commit = (keep) => {
+    const val = input.value.trim();
+    if(keep && val) obj.name = val;
+    save(); render();
+  };
+  input.addEventListener("keydown", ev => {
+    if(ev.key === "Enter") commit(true);
+    else if(ev.key === "Escape") commit(false);
+  });
+  input.addEventListener("blur", () => commit(true));
+}
+
+function findItem(id){
+  for(const c of state.categories){
+    const it = c.items.find(i => i.id === id);
+    if(it) return it;
+  }
+  return null;
+}
+
+/* ---------- add / delete ---------- */
+async function addCategory(){
+  const name = await modal({title:"New category", placeholder:"e.g. Sensation play", confirm:"Add"});
+  if(name){
+    state.categories.push({ id:uid("c_"), name, collapsed:false, items:[] });
+    save(); render();
+  }
+}
+async function addEntry(catId){
+  const cat = state.categories.find(c => c.id === catId);
+  if(!cat) return;
+  const r = await entryModal({title:`Add to “${cat.name}”`, confirm:"Add"});
+  if(r){
+    cat.items.push({ id:uid("i_"), name:r.name, desc:r.desc });
+    cat.collapsed = false;
+    save(); render();
+  }
+}
+async function editEntry(id){
+  const it = findItem(id);
+  if(!it) return;
+  const r = await entryModal({title:"Edit entry", name:it.name, desc:it.desc || "", confirm:"Save"});
+  if(r){ it.name = r.name; it.desc = r.desc; save(); render(); }
+}
+async function deleteEntry(id){
+  const it = findItem(id);
+  if(!it) return;
+  const ok = await modal({title:"Remove entry", body:`Remove “${esc(it.name)}”? Its ratings will be cleared.`, confirm:"Remove", danger:true});
+  if(ok){
+    for(const c of state.categories){
+      const i = c.items.findIndex(x => x.id === id);
+      if(i > -1){ c.items.splice(i,1); break; }
+    }
+    delete state.ratings[id];
+    save(); render();
+  }
+}
+async function deleteCategory(id){
+  const cat = state.categories.find(c => c.id === id);
+  if(!cat) return;
+  const ok = await modal({title:"Delete category", body:`Delete “${esc(cat.name)}” and its ${cat.items.length} entr${cat.items.length===1?"y":"ies"}?`, confirm:"Delete", danger:true});
+  if(ok){
+    cat.items.forEach(it => delete state.ratings[it.id]);
+    state.categories = state.categories.filter(c => c.id !== id);
+    save(); render();
+  }
+}
+
+/* ---------- toolbar ---------- */
+document.getElementById("seg").addEventListener("click", e => {
+  const b = e.target.closest(".seg-btn");
+  if(!b) return;
+  state.person = b.dataset.person; save();
+  document.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
+  render();
+});
+
+const searchEl = document.getElementById("search");
+const searchClear = document.getElementById("searchClear");
+searchEl.addEventListener("input", () => {
+  filter = searchEl.value.trim().toLowerCase();
+  searchClear.hidden = !filter;
+  render();
+});
+searchClear.addEventListener("click", () => {
+  searchEl.value = ""; filter = ""; searchClear.hidden = true; render(); searchEl.focus();
+});
+
+document.getElementById("addCat").addEventListener("click", addCategory);
+document.getElementById("triedBtn").addEventListener("click", openTriedList);
+document.getElementById("expandAll").addEventListener("click", () => {
+  state.categories.forEach(c => c.collapsed = false); save(); render();
+});
+document.getElementById("collapseAll").addEventListener("click", () => {
+  state.categories.forEach(c => c.collapsed = true); save(); render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", async () => {
+  const ok = await modal({title:"Reset everything", body:"This restores the starter list and erases every rating and custom entry. Export first if you want a backup.", confirm:"Reset", danger:true});
+  if(ok){ state = seedState(); save(); searchEl.value=""; filter=""; searchClear.hidden=true;
+    document.querySelectorAll(".seg-btn").forEach(x=>x.classList.toggle("active",x.dataset.person==="me")); render(); }
+});
+
+/* ---------- export / import ---------- */
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const d = new Date().toISOString().slice(0,10);
+  a.href = url; a.download = `tryst-${d}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if(!data || !Array.isArray(data.categories)) throw new Error("shape");
+      const ok = await modal({title:"Import sheet", body:"This replaces your current sheet with the imported one.", confirm:"Import"});
+      if(ok){
+        state = { v:1, person: data.person || "me",
+          categories: data.categories, ratings: data.ratings || {}, tried: data.tried || {} };
+        for(const c of state.categories){ for(const it of (c.items || [])){ if(it.desc === undefined) it.desc = DESC[it.name] || ""; } }
+        save();
+        document.querySelectorAll(".seg-btn").forEach(x=>x.classList.toggle("active",x.dataset.person===state.person));
+        render();
+      }
+    }catch(err){
+      await modal({title:"Couldn't read that file", body:"It doesn't look like a Kink Bonding export. Pick a .json file you exported from here.", confirm:"OK", noCancel:true});
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- modal helper (Promise-based) ---------- */
+function modal({title, body, placeholder, confirm="OK", danger=false, noCancel=false}){
+  return new Promise(resolve => {
+    const bg = document.createElement("div");
+    bg.className = "modal-bg";
+    const hasInput = placeholder !== undefined;
+    bg.innerHTML = `
+      <div class="modal" role="dialog" aria-modal="true">
+        <h3>${esc(title)}</h3>
+        ${body ? `<p>${body}</p>` : ""}
+        ${hasInput ? `<input class="modal-input" type="text" placeholder="${esc(placeholder)}" autocomplete="off">` : ""}
+        <div class="modal-actions">
+          ${noCancel ? "" : `<button class="btn ghost" data-x="cancel">Cancel</button>`}
+          <button class="btn ${danger?"danger":"primary"}" data-x="ok">${esc(confirm)}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(bg);
+    const input = bg.querySelector(".modal-input");
+    const done = (val) => { bg.remove(); document.removeEventListener("keydown", onKey); resolve(val); };
+    const okVal = () => hasInput ? (input.value.trim() || false) : true;
+
+    bg.addEventListener("click", e => {
+      if(e.target === bg) return done(hasInput ? false : false);
+      const x = e.target.closest("[data-x]");
+      if(!x) return;
+      done(x.dataset.x === "ok" ? okVal() : false);
+    });
+    function onKey(e){
+      if(e.key === "Escape") done(false);
+      if(e.key === "Enter" && (hasInput || document.activeElement.tagName !== "TEXTAREA")) done(okVal());
+    }
+    document.addEventListener("keydown", onKey);
+    if(input) input.focus();
+  });
+}
+
+/* ---------- entry editor (name + description) ---------- */
+function entryModal({title, name="", desc="", confirm="Save"}){
+  return new Promise(resolve => {
+    const bg = document.createElement("div");
+    bg.className = "modal-bg";
+    bg.innerHTML = `
+      <div class="modal" role="dialog" aria-modal="true">
+        <h3>${esc(title)}</h3>
+        <label class="fld-label">Name</label>
+        <input class="modal-input" id="m-name" type="text" placeholder="e.g. Ice play" autocomplete="off">
+        <label class="fld-label">Description <span class="opt">— optional, shows on hover</span></label>
+        <textarea class="modal-input modal-area" id="m-desc" rows="3" placeholder="Make it sound fun…"></textarea>
+        <div class="modal-actions">
+          <button class="btn ghost" data-x="cancel">Cancel</button>
+          <button class="btn primary" data-x="ok">${esc(confirm)}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(bg);
+    const nameEl = bg.querySelector("#m-name");
+    const descEl = bg.querySelector("#m-desc");
+    nameEl.value = name; descEl.value = desc;
+    const done = v => { bg.remove(); document.removeEventListener("keydown", onKey); resolve(v); };
+    const ok = () => { const n = nameEl.value.trim(); if(!n){ nameEl.focus(); return; } done({name:n, desc:descEl.value.trim()}); };
+    bg.addEventListener("click", e => {
+      if(e.target === bg) return done(false);
+      const x = e.target.closest("[data-x]"); if(!x) return;
+      x.dataset.x === "ok" ? ok() : done(false);
+    });
+    function onKey(e){ if(e.key === "Escape") done(false); else if(e.key === "Enter" && e.target === nameEl) ok(); }
+    document.addEventListener("keydown", onKey);
+    nameEl.focus(); nameEl.select();
+  });
+}
+
+/* ---------- "have you tried it?" checklist ---------- */
+function openTriedList(){
+  const overlay = document.createElement("div");
+  overlay.className = "overlay";
+  overlay.innerHTML = `
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Tried-it checklist">
+      <div class="sheet-head">
+        <div class="sheet-titles">
+          <h2>Have you tried it?</h2>
+          <p class="sheet-sub">Tick off everything you've done. Saved on this device automatically.</p>
+        </div>
+        <button class="iconbtn close" data-close title="Close">✕</button>
+      </div>
+      <div class="sheet-controls">
+        <label class="search sheet-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input id="tl-search" type="text" placeholder="Search…" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="seg small" id="tl-filter">
+          <button class="seg-btn active" data-f="all">All</button>
+          <button class="seg-btn" data-f="tried">Tried</button>
+          <button class="seg-btn" data-f="not">Not tried</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="tl-progress" id="tl-progress"></span>
+        <button class="btn" id="tl-download"><span class="ic">↧</span> Save as file</button>
+      </div>
+      <div class="sheet-body" id="tl-body"></div>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+
+  let q = "", f = "all";
+  const body = overlay.querySelector("#tl-body");
+  const prog = overlay.querySelector("#tl-progress");
+
+  function updateProgress(){
+    let total = 0, tried = 0;
+    for(const c of state.categories) for(const it of c.items){ total++; if(state.tried[it.id]) tried++; }
+    prog.innerHTML = `<b>${tried}</b> / ${total} tried`;
+  }
+  function buildBody(){
+    let html = "";
+    for(const c of state.categories){
+      const items = c.items.filter(it => {
+        if(q && !it.name.toLowerCase().includes(q)) return false;
+        if(f === "tried" && !state.tried[it.id]) return false;
+        if(f === "not" && state.tried[it.id]) return false;
+        return true;
+      });
+      if(items.length === 0) continue;
+      html += `<div class="tl-cat"><div class="tl-cat-h">${esc(c.name)}</div>`;
+      for(const it of items){
+        const on = state.tried[it.id] ? " on" : "";
+        html += `<button class="tl-row${on}" data-tid="${it.id}" role="checkbox" aria-checked="${!!state.tried[it.id]}">
+          <span class="tl-box"></span><span class="tl-name">${esc(it.name)}</span>
+        </button>`;
+      }
+      html += "</div>";
+    }
+    body.innerHTML = html || `<div class="empty-cat" style="text-align:center;padding:34px">Nothing matches.</div>`;
+  }
+
+  buildBody(); updateProgress();
+
+  overlay.addEventListener("click", e => {
+    if(e.target === overlay || e.target.closest("[data-close]")){ close(); return; }
+    const row = e.target.closest(".tl-row");
+    if(row){
+      const id = row.dataset.tid;
+      if(state.tried[id]) delete state.tried[id]; else state.tried[id] = true;
+      save();
+      const on = !!state.tried[id];
+      row.classList.toggle("on", on); row.setAttribute("aria-checked", on);
+      updateProgress();
+      if(f !== "all") buildBody();
+      return;
+    }
+    const fb = e.target.closest("#tl-filter .seg-btn");
+    if(fb){ f = fb.dataset.f; overlay.querySelectorAll("#tl-filter .seg-btn").forEach(x => x.classList.toggle("active", x === fb)); buildBody(); return; }
+    if(e.target.closest("#tl-download")){ downloadTried(); return; }
+  });
+  overlay.querySelector("#tl-search").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); buildBody(); });
+
+  function onKey(e){ if(e.key === "Escape") close(); }
+  document.addEventListener("keydown", onKey);
+  function close(){ overlay.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", onKey); }
+}
+
+function downloadTried(){
+  const tried = [], not = [];
+  for(const c of state.categories) for(const it of c.items){
+    (state.tried[it.id] ? tried : not).push(`- ${it.name}  (${c.name})`);
+  }
+  const d = new Date().toISOString().slice(0,10);
+  const txt = `Kink Bonding — Tried-it checklist\nSaved ${d}\n\nTRIED (${tried.length}):\n${tried.join("\n") || "  (none yet)"}\n\nNOT TRIED (${not.length}):\n${not.join("\n") || "  (none)"}\n`;
+  const blob = new Blob([txt], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `kink-bonding-tried-${d}.txt`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- go ---------- */
+document.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x.dataset.person === state.person));
+render();
+</script>
+</body>
+</html>
