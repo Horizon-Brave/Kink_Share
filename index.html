@@ -47,7 +47,7 @@ body{
   min-height:100vh;
 }
 
-.wrap{max-width:1040px;margin:0 auto;padding:26px 18px 90px;position:relative}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 18px 90px;position:relative}
 
 /* ---------- Header ---------- */
 .brand{
@@ -55,8 +55,9 @@ body{
   font-weight:800;
   font-size:clamp(38px,8vw,68px);
   letter-spacing:-.02em;
-  line-height:.95;
+  line-height:1.12;
   margin:0;
+  padding:0.06em 0 0.14em;
   background:linear-gradient(96deg,var(--pink),var(--violet) 48%,var(--blue));
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -239,13 +240,6 @@ body{
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
-/* ---------- top-right decoration ---------- */
-.decor{position:absolute;top:8px;right:8px;width:184px;max-width:44vw;pointer-events:none;z-index:2;
-  filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
-.decor svg{display:block;width:100%;height:auto}
-@media (max-width:700px){ .decor{width:126px;top:4px;right:4px;opacity:.95} }
-@media (max-width:430px){ .decor{width:102px;opacity:.9} }
-
 /* ---------- hover tooltip ---------- */
 .tip{position:fixed;z-index:80;max-width:268px;background:linear-gradient(180deg,var(--surface2),var(--surface));
   border:1px solid var(--line2);border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.45;color:var(--text);
@@ -319,59 +313,6 @@ body{
 </head>
 <body>
 <div class="wrap">
-  <div class="decor" aria-hidden="true">
-    <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="kbBall" cx="36%" cy="30%" r="78%">
-          <stop offset="0%" stop-color="#ff8f8f"/>
-          <stop offset="42%" stop-color="#ff3d46"/>
-          <stop offset="100%" stop-color="#a91626"/>
-        </radialGradient>
-        <linearGradient id="kbStrap" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#43434f"/>
-          <stop offset="1" stop-color="#191920"/>
-        </linearGradient>
-        <linearGradient id="kbMetal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#e6e6ee"/>
-          <stop offset="0.5" stop-color="#9a9aa8"/>
-          <stop offset="1" stop-color="#5c5c68"/>
-        </linearGradient>
-        <linearGradient id="kbIce" x1="0" y1="0" x2="0.2" y2="1">
-          <stop offset="0" stop-color="#e8f9ff" stop-opacity="0.92"/>
-          <stop offset="1" stop-color="#74c4ff" stop-opacity="0.82"/>
-        </linearGradient>
-        <filter id="kbSoft" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2.4"/>
-        </filter>
-      </defs>
-      <g transform="rotate(-6 80 64)">
-        <ellipse cx="84" cy="96" rx="48" ry="7" fill="#000" opacity="0.32" filter="url(#kbSoft)"/>
-        <path d="M56 65 C 42 58, 30 65, 13 60" stroke="url(#kbStrap)" stroke-width="14" fill="none" stroke-linecap="round"/>
-        <path d="M100 65 C 117 58, 129 66, 141 60" stroke="url(#kbStrap)" stroke-width="14" fill="none" stroke-linecap="round"/>
-        <path d="M56 65 C 42 58, 30 65, 13 60" stroke="#6f6f7d" stroke-width="1.1" stroke-dasharray="3 3.5" fill="none" opacity="0.65"/>
-        <path d="M100 65 C 117 58, 129 66, 141 60" stroke="#6f6f7d" stroke-width="1.1" stroke-dasharray="3 3.5" fill="none" opacity="0.65"/>
-        <ellipse cx="22" cy="61" rx="2.1" ry="2.6" fill="#0c0c10"/>
-        <ellipse cx="31" cy="62.5" rx="2.1" ry="2.6" fill="#0c0c10"/>
-        <rect x="133" y="52" width="13" height="17" rx="3.5" fill="url(#kbMetal)" stroke="#6a6a76" stroke-width="0.8"/>
-        <rect x="138.5" y="55" width="2" height="11" rx="1" fill="#4a4a55"/>
-        <circle cx="78" cy="64" r="24" fill="url(#kbBall)" stroke="#7e1422" stroke-width="1"/>
-        <ellipse cx="69" cy="54" rx="8.5" ry="5.5" fill="#fff" opacity="0.5" transform="rotate(-28 69 54)"/>
-        <circle cx="86" cy="73" r="2.4" fill="#fff" opacity="0.35"/>
-      </g>
-      <g>
-        <ellipse cx="188" cy="110" rx="33" ry="6.5" fill="#9bd9ff" opacity="0.32" filter="url(#kbSoft)"/>
-        <rect x="164" y="57" width="48" height="49" rx="13" ry="17" fill="url(#kbIce)" stroke="#cdeeff" stroke-width="1.2"/>
-        <path d="M171 64 Q 188 55 205 64 Q 209 71 203 77 Q 188 70 173 77 Q 167 71 171 64 Z" fill="#f0fbff" opacity="0.55"/>
-        <path d="M188 70 L 188 100" stroke="#bfeaff" stroke-width="1" opacity="0.32"/>
-        <path d="M188 84 L 206 75" stroke="#bfeaff" stroke-width="1" opacity="0.28"/>
-        <rect x="171" y="70" width="7" height="20" rx="3.5" fill="#ffffff" opacity="0.5" transform="rotate(16 174 80)"/>
-        <path d="M176 104 q 3.5 11 7 0 z" fill="#bfe8ff" opacity="0.8"/>
-        <circle cx="216" cy="92" r="2.6" fill="#dff6ff" opacity="0.75"/>
-        <circle cx="160" cy="96" r="2" fill="#dff6ff" opacity="0.7"/>
-        <circle cx="200" cy="112" r="2.3" fill="#bfe8ff" opacity="0.6"/>
-      </g>
-    </svg>
-  </div>
 
   <header>
     <h1 class="brand">Kink Bonding</h1>
@@ -422,10 +363,12 @@ body{
   </p>
 
   <div class="version">
-    <span class="vtag">Kink Bonding · v1.2</span>
+    <span class="vtag">Kink Bonding · v1.4</span>
     <details class="changelog">
       <summary>Changelog</summary>
       <ul>
+        <li><b>v1.4</b> — Added 25 more unique kinks gathered from kink glossaries and community lists, slotted into the categories they fit best — including <b>cock warming</b> under Domination, plus things like JOI, ruined orgasms, praise kink, brat taming, cuckolding, compersion, breeding, squirting, pony play, needle play, the Wartenberg pinwheel, dollification and sploshing. Each has its own hover description.</li>
+        <li><b>v1.3</b> — Removed the top-corner ball gag &amp; ice cube, and enlarged the header so the title is no longer clipped. Added 6 new categories (Locations, Mood &amp; sensory, Power &amp; protocol, Roleplay characters, Modern &amp; distance, Primal &amp; rough) plus fresh entries in Intimacy, Toys and Restrictive — 70+ more kinks, each with its own hover description.</li>
         <li><b>v1.2</b> — Every kink now shows a friendly description on hover, and you can write your own when adding or editing an entry (✎). New “Tried-it list” button opens a checklist of every kink — custom ones included — to tick off what you've done. It saves automatically and downloads as a file.</li>
         <li><b>v1.1</b> — Renamed the app to “Kink Bonding”. Added this version line &amp; changelog. Added a ball gag and a melting ice cube resting in the top-right corner.</li>
         <li><b>v1.0</b> — Initial release: full kink list with a giving / receiving split on every category, You / Partner / Compare sheets, add &amp; remove categories and entries, search, and JSON export / import.</li>
@@ -591,27 +534,129 @@ const DESC = {
 "Knife / blood play":"A cold blade traced over skin for spine-tingling intensity — heavy edge play that rewards real know-how.",
 "Sounding":"Slim toys for urethral play — a niche, intense sensation that demands sterile, careful, well-researched technique.",
 "Bruising (short-lasting)":"Marks that bloom and fade within days — a temporary badge of a great scene.",
-"Markings (long-lasting)":"Longer-lasting marks worn with pride — a lingering reminder of all the fun."
+"Markings (long-lasting)":"Longer-lasting marks worn with pride — a lingering reminder of all the fun.",
+"Morning sex":"Sleepy, sun-warmed tangling first thing — soft, unhurried and a lovely way to wake up.",
+"Slow dancing":"Swaying close with no music required — wandering hands, foreheads touching, pure simmer.",
+"Eye gazing":"Holding a long, unblinking look — startlingly intimate and quietly electric.",
+"Aftercare & cuddles":"The cozy wind-down after a scene — water, blankets, soft words and reconnecting. Many people's favourite part.",
+"Cock rings":"A snug ring for firmer, longer, more intense fun — a tiny accessory with a big payoff.",
+"Anal beads":"A string of beads for a rolling wave of sensation, especially on the slow pull-out — beginner-friendly.",
+"Remote-control toys":"Hand over the remote and let a partner run the buzz — sneaky, suspenseful and a tease anywhere.",
+"Nipple suckers":"Little suction cups that plump and sensitize the nipples — a pinchy, tingly upgrade.",
+"Spreader bars":"A rigid bar keeping ankles (or wrists) apart and on display — helplessly, gloriously open.",
+"Under-bed restraints":"Hidden straps that turn any bed into a four-point tie-down in seconds.",
+"Bondage tape":"Cling-to-itself tape for quick, no-knot restraint and improvised gear — fast and fuss-free.",
+"Bedroom romp":"The home-base classic — comfy, familiar and endlessly remixable.",
+"Shower / bath":"Steamy, slippery and soapy — warm water making everything glide.",
+"Kitchen counter":"Hoisted onto the counter mid-snack — spontaneous and deliciously inconvenient.",
+"Car play":"Steamed-up windows and eager backseat energy — teenage thrill, grown-up moves.",
+"Outdoors / nature":"Open sky, grass and breeze on bare skin — primal and freeing (pick a private spot).",
+"Hotel getaway":"Crisp sheets, no chores and total anonymity — permission to be a little wild.",
+"Window / balcony":"The exhibitionist flutter of glass and open air — reveal as much or as little as you dare.",
+"Office desk":"Sweeping the paperwork aside for after-hours mischief — forbidden workplace fantasy.",
+"Pool / hot tub":"Warm bubbles, weightless bodies and wandering hands beneath the surface.",
+"Public-but-hidden":"A thrill somewhere semi-public but tucked away — keep it legal and far from anyone who hasn't agreed.",
+"Massage & oil":"Slow, slippery hands working out every knot until 'relaxing' becomes something more.",
+"Candlelit / low light":"Soft, flickering glow that makes everyone look (and feel) irresistible.",
+"Mirrors":"Catching the view from every angle — watching yourselves is its own kind of hot.",
+"Music & playlist":"The right soundtrack setting the rhythm and drowning out the rest of the world.",
+"Food play":"Whipped cream, chocolate and strawberries turning dessert into foreplay (mind the sticky bits).",
+"Ice play":"A melting cube traced over warm skin — gasps, goosebumps and shivery contrast.",
+"Hot-and-cold play":"Alternating warm breath and cool surprises — keeping the skin guessing and singing.",
+"Feather teasing":"The lightest, ticklish drag of a feather — maddeningly gentle anticipation.",
+"Silk & textures":"Scarves, satin, fur and rougher textures dragged over the skin — a sensory buffet.",
+"Scent & perfume":"Leaning into smell — perfume, cologne, fresh sheets — for a heady, memory-making mood.",
+"Honorifics / titles":"Earning and using titles like Sir, Miss or Captain — a small word with a big charge.",
+"Kneeling":"Dropping to the knees in offering or waiting — a simple, powerful gesture of surrender.",
+"Rules & rituals":"Agreed little rules and routines that keep the dynamic humming between scenes.",
+"Writing lines":"Old-school 'I will…' lines as playful penance — focus, discipline and a smirk.",
+"Corner time":"Sent to face the corner to reflect and reset — quiet, humbling and oddly intense.",
+"Inspection":"Standing for a head-to-toe once-over — presented, assessed and praised (or teased).",
+"Permission to speak":"Asking before speaking or finishing — handing over control of even the smallest things.",
+"Tasks & homework":"Little assignments to complete before you next meet — anticipation as devotion.",
+"Points & rewards":"A playful score system — earn rewards, rack up 'consequences', keep it gamified.",
+"Relationship contract":"Writing down limits, roles and rituals together — clarity that's secretly very hot.",
+"Boss / employee":"After-hours 'performance review' roleplay — authority, nerves and forbidden tension.",
+"Professor / student (adult)":"Office-hours roleplay between two consenting adults — authority, 'extra credit' and crush energy.",
+"Stranger pickup":"Pretending to meet for the very first time tonight — fresh sparks and zero history.",
+"Massage therapist":"A 'professional' massage that wanders delightfully off-script.",
+"Photographer / model":"A boudoir shoot that heats up behind the lens — posing, praise and 'just one more'.",
+"Royalty / servant":"Crowns and curtsies — a regal command-and-serve fantasy.",
+"Nurse / patient":"Tender (and cheeky) bedside-care roleplay — gentle check-ups and lots of TLC.",
+"Bodyguard / VIP":"Close-protection roleplay — guarding the body very, very closely.",
+"Rivals to lovers":"Enemies-to-lovers heat — bickering that boils over into can't-keep-hands-off.",
+"Reunited exes":"The electric 'we shouldn't, but…' charge of a fictional reunion.",
+"Sexting":"Typed teasing that builds all day until you finally meet — slow-burn by text.",
+"Sending nudes":"A daring snap just for them — confidence, anticipation and a private little gift.",
+"Video-call play":"Getting frisky on camera across the miles — eye contact and live reactions.",
+"Dirty voice notes":"A whispered audio message to play later — your voice in their ear on demand.",
+"App-controlled toys":"A toy a partner buzzes from their phone — across the room or across the country.",
+"Long-distance teasing":"Keeping the spark alive over distance with games, dares and countdowns.",
+"Filming yourselves (private)":"Hitting record for a private keepsake — wildly hot, on the firm agreement it stays just yours.",
+"Watching together":"Cueing up something steamy and enjoying it side by side — shared inspiration.",
+"Co-writing fantasies":"Building a story together line by line — two imaginations running wild.",
+"Roleplay over text":"Acting out characters and scenes purely through messages — theatre of the thumbs.",
+"Primal play":"Dropping the words and going feral — instinct, growls and grabby, hungry energy.",
+"Playful wrestling":"A giggly, sweaty tussle for the upper hand — flirty combat with a winner's prize.",
+"Chase & capture":"You run, they hunt — the heart-pounding thrill of being caught (and what comes next).",
+"Pinning down":"Held firmly in place by weight and grip — deliciously stuck and loving it.",
+"Hair pulling":"A fistful of hair to guide, tug and claim — a sharp, primal little jolt.",
+"Manhandling":"Being moved, lifted and repositioned like you weigh nothing — strong, decisive and hot.",
+"Throat grabbing (light)":"A firm, careful hand at the throat for primal dominance — feather-light only, never the airway.",
+"Growling & biting":"Animal sounds and teeth on skin — raw, instinctive and intimate.",
+"Marking territory":"Leaving hickies, scratches and bites that say 'mine' — primal possession play.",
+"Overpowering":"Being out-muscled and pleasantly dominated — surrender to someone bigger and bolder.",
+"Cock warming":"Staying snugly inside with zero movement — a slow, possessive control game about ownership and closeness more than climax.",
+"Ruined orgasms":"Tipped over the edge, then all touch yanked away mid-climax — a maddening, dripping anticlimax served on purpose.",
+"Praise kink":"Melting at 'good girl', 'good boy' and 'I'm so proud of you' — encouragement that lands like a caress.",
+"Brat taming":"A sub who mouths off on purpose just to be 'made' to behave — playful defiance and the fun of being put back in line.",
+"JOI (jerk-off instructions)":"Being talked through your own solo session step by step — pace, edge and 'not yet' all on command.",
+"Findom (financial domination)":"Handing over money or gifts as the turn-on itself — submission measured in tributes and spoiling.",
+"Feminization / sissy play":"Frilly, girly-coded dress-up as a submissive dynamic — lace, heels and blushing obedience (adults only).",
+"Cuckolding":"Getting off on watching (or hearing about) your partner with someone else — jealousy and arousal braided tight.",
+"Hotwife":"A partner who plays with others, openly and encouraged — pride and heat in sharing them.",
+"Compersion":"The warm, genuine joy of seeing your partner light up with someone else — jealousy's happy opposite.",
+"Bukkake":"A whole group finishing on one delighted centre of attention — a very visual, very enthusiastic crescendo.",
+"Breeding / impregnation fantasy":"The primal roleplay of 'trying for a baby' with no real stakes — raw, possessive and instinct-deep.",
+"Creampie":"Finishing inside and savouring the warm, messy aftermath — a breeding-fantasy favourite.",
+"Squirting":"Chasing that gushing, full-body release — slippery, dramatic and wildly satisfying when it hits.",
+"Frottage (frot)":"Grinding and rubbing for friction and full-body closeness — all the heat, penetration optional.",
+"Spit play":"Spit as a raw little exchange — from a sultry kiss to a dominant mark, as filthy as you like.",
+"Lactation / milking":"Playing with leaking or expressed milk — a tender-to-taboo body kink for those it speaks to.",
+"Needle play":"Fine needles set into the skin for sharp, focused intensity (and pretty patterns) — serious edge play that demands sterile, trained hands.",
+"Ballbusting":"Carefully dialled impact to the boys — sharp, nervy and a particular masochist's delight; negotiate hard, start gentle.",
+"Wartenberg wheel (pinwheel)":"A spiky little wheel rolled over the skin for prickly, electric tingles — sensation play right on the line between tickle and ouch.",
+"Pony play":"Stepping into a proud pony persona — tack, high-stepping gaits and being led, trained or shown off.",
+"Dollification":"Becoming a perfect, posable doll — frozen poses, blank obedience and being dressed and displayed.",
+"Bimbofication":"Roleplaying a transformation into a giggly, glammed-up 'bimbo' persona — all curves, lashes and playful airheadedness.",
+"Predicament bondage":"Tied so escaping one discomfort drops you into another — a wickedly clever 'pick your struggle' puzzle.",
+"Sploshing / WAM (wet & messy)":"Gleefully messy play with goo, gunge, food and slime — slippery, silly, sensory fun (lay down a tarp first)."
 };
 
 /* ---- starter list (adapted; every item gets giving + receiving) ---- */
 const SEED = [
-  ["Intimacy", ["Romance / affection","Hugging","Kissing (body)","Kissing (mouth)","Spooning","Using real names","Sleepover"]],
+  ["Intimacy", ["Romance / affection","Hugging","Kissing (body)","Kissing (mouth)","Spooning","Using real names","Sleepover","Morning sex","Slow dancing","Eye gazing","Aftercare & cuddles"]],
   ["Clothing", ["Clothed sex","Lingerie","Stockings","Heels","Leather","Latex","Uniform","Cosplay","Cross-dressing","Formal clothing"]],
-  ["Groupings", ["You + 1 male","You + 1 female","You + 1 male, 1 female","You + 2 males","You + 2 females","Orgy setting"]],
-  ["General", ["Handjobs / fingering","Blowjobs","Deep throating","Swallowing","Facials","Cunnilingus","Face-sitting","Edging","Teasing","Stripping / disrobing","Mutual masturbation","Self-humiliation"]],
-  ["Penetration", ["Penetration","Strap-on","Barebacking","Tantric / yoni","Fingering","Object insertion","Fisting"]],
+  ["Groupings", ["You + 1 male","You + 1 female","You + 1 male, 1 female","You + 2 males","You + 2 females","Orgy setting","Cuckolding","Hotwife","Compersion","Bukkake"]],
+  ["General", ["Handjobs / fingering","Blowjobs","Deep throating","Swallowing","Facials","Cunnilingus","Face-sitting","Edging","Teasing","Stripping / disrobing","Mutual masturbation","Self-humiliation","Squirting","Frottage (frot)"]],
+  ["Penetration", ["Penetration","Strap-on","Barebacking","Tantric / yoni","Fingering","Object insertion","Fisting","Breeding / impregnation fantasy","Creampie"]],
   ["Special positions", ["Free-hanging / love swings","Up against walls","69","Rope / chain suspension","Unseen actor","Stealth penetration"]],
   ["Butt stuff", ["Anal teasing / threats","Anal toys / plugging","Anal sex / pegging","Rimming","Double penetration","Anal fisting"]],
-  ["Restrictive", ["Gag","Collar","Leash","Rope bondage","Mitts","Cuffs","Wall / cross mounting","Stockades","Chastity gear","Encasement","Blindfolds","Sensory deprivation"]],
-  ["Toys", ["Dildos","Plugs","Vibrators","Magic wands","Sybians","Sex machines"]],
-  ["Domination", ["Dominant / submissive","Domestic servitude","Master / slave (M/s)","DD/lg, MD/lb","Discipline","Begging","Forced orgasm","Orgasm control","Orgasm denial"]],
-  ["Scenarios", ["Glory hole","Humiliation","Exhibitionism","Voyeurism","Medical","Pet play (soft)","Pet play (hard)","Human furniture","Human auction / appraisal","Slave training","Interrogation","Gangbang","Kidnapping (roleplay)","Sleep play","Hypnotism","Unaware / free use","Fake public use","Practical sex ed"]],
+  ["Restrictive", ["Gag","Collar","Leash","Rope bondage","Mitts","Cuffs","Wall / cross mounting","Stockades","Chastity gear","Encasement","Blindfolds","Sensory deprivation","Spreader bars","Under-bed restraints","Bondage tape","Predicament bondage"]],
+  ["Toys", ["Dildos","Plugs","Vibrators","Magic wands","Sybians","Sex machines","Cock rings","Anal beads","Remote-control toys","Nipple suckers"]],
+  ["Domination", ["Dominant / submissive","Domestic servitude","Master / slave (M/s)","DD/lg, MD/lb","Discipline","Begging","Forced orgasm","Orgasm control","Orgasm denial","Cock warming","Ruined orgasms","Praise kink","Brat taming","JOI (jerk-off instructions)","Findom (financial domination)","Feminization / sissy play"]],
+  ["Scenarios", ["Glory hole","Humiliation","Exhibitionism","Voyeurism","Medical","Pet play (soft)","Pet play (hard)","Human furniture","Human auction / appraisal","Slave training","Interrogation","Gangbang","Kidnapping (roleplay)","Sleep play","Hypnotism","Unaware / free use","Fake public use","Practical sex ed","Pony play"]],
   ["Taboo scenarios", ["Incest (roleplay)","Age play","Non-con / CNC","Necrophilia (roleplay)","Cheating","Public play (real)"]],
-  ["Surrealism", ["Futanari","Furry","Transformation","Tentacles","Monster / beast","Alien"]],
-  ["Fluids", ["Blood","Watersports","Scat","Cum play"]],
-  ["Touch & stimulation", ["Genital worship","Ass worship","Foot play","Tickling","Sensation play","Electro stimulation","Breath play"]],
-  ["Pain", ["Light pain","Heavy pain","Hickies","Nipple clamps","Clothespins / zip-strips","Body slapping","Facial slapping","Spanking","Caning","Flogging","Beatings","Whips","Paddles","Genital slapping","Genital torture","Breast torture","Hot wax","Scratching","Biting","Burning (fire play)","Knife / blood play","Sounding","Bruising (short-lasting)","Markings (long-lasting)"]]
+  ["Surrealism", ["Futanari","Furry","Transformation","Tentacles","Monster / beast","Alien","Dollification","Bimbofication"]],
+  ["Fluids", ["Blood","Watersports","Scat","Cum play","Spit play","Lactation / milking"]],
+  ["Touch & stimulation", ["Genital worship","Ass worship","Foot play","Tickling","Sensation play","Electro stimulation","Breath play","Wartenberg wheel (pinwheel)"]],
+  ["Pain", ["Light pain","Heavy pain","Hickies","Nipple clamps","Clothespins / zip-strips","Body slapping","Facial slapping","Spanking","Caning","Flogging","Beatings","Whips","Paddles","Genital slapping","Genital torture","Breast torture","Hot wax","Scratching","Biting","Burning (fire play)","Knife / blood play","Sounding","Bruising (short-lasting)","Markings (long-lasting)","Needle play","Ballbusting"]],
+  ["Locations", ["Bedroom romp","Shower / bath","Kitchen counter","Car play","Outdoors / nature","Hotel getaway","Window / balcony","Office desk","Pool / hot tub","Public-but-hidden"]],
+  ["Mood & sensory", ["Massage & oil","Candlelit / low light","Mirrors","Music & playlist","Food play","Ice play","Hot-and-cold play","Feather teasing","Silk & textures","Scent & perfume","Sploshing / WAM (wet & messy)"]],
+  ["Power & protocol", ["Honorifics / titles","Kneeling","Rules & rituals","Writing lines","Corner time","Inspection","Permission to speak","Tasks & homework","Points & rewards","Relationship contract"]],
+  ["Roleplay characters", ["Boss / employee","Professor / student (adult)","Stranger pickup","Massage therapist","Photographer / model","Royalty / servant","Nurse / patient","Bodyguard / VIP","Rivals to lovers","Reunited exes"]],
+  ["Modern & distance", ["Sexting","Sending nudes","Video-call play","Dirty voice notes","App-controlled toys","Long-distance teasing","Filming yourselves (private)","Watching together","Co-writing fantasies","Roleplay over text"]],
+  ["Primal & rough", ["Primal play","Playful wrestling","Chase & capture","Pinning down","Hair pulling","Manhandling","Throat grabbing (light)","Growling & biting","Marking territory","Overpowering"]]
 ];
 
 /* ---------- utilities ---------- */
