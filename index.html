@@ -26,6 +26,7 @@
   --love:var(--pink);
   --like:var(--blue);
   --interested:var(--violet);
+  --indifferent:#2cb5a6;
   --no:#8b8b99;
 
   --radius:14px;
@@ -84,11 +85,13 @@ body{
 .sw.love{border-color:var(--love)}
 .sw.like{border-color:var(--like)}
 .sw.interested{border-color:var(--interested)}
+.sw.indifferent{border-color:var(--indifferent)}
 .sw.no{border-color:var(--no)}
 .legend-item .sw{cursor:default}
 .legend-item .sw.love{background:var(--love);box-shadow:0 0 12px -3px var(--love)}
 .legend-item .sw.like{background:var(--like);box-shadow:0 0 12px -3px var(--like)}
 .legend-item .sw.interested{background:var(--interested);box-shadow:0 0 12px -3px var(--interested)}
+.legend-item .sw.indifferent{background:var(--indifferent);box-shadow:0 0 12px -3px var(--indifferent)}
 .legend-item .sw.no{background:var(--no)}
 
 /* ---------- Toolbar ---------- */
@@ -175,7 +178,7 @@ body{
 
 .dirs{display:flex;gap:8px 22px;flex-wrap:wrap}
 .dir{display:flex;align-items:center;gap:10px}
-.dir-label{color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;width:62px;flex:none}
+.dir-label{color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;width:82px;flex:none;white-space:nowrap}
 .rate{display:flex;gap:8px}
 .rate .sw{opacity:.5}
 .rate .sw:hover{opacity:1;transform:scale(1.12)}
@@ -183,6 +186,7 @@ body{
 .rate .sw.love.on{background:var(--love);box-shadow:0 0 14px -3px var(--love)}
 .rate .sw.like.on{background:var(--like);box-shadow:0 0 14px -3px var(--like)}
 .rate .sw.interested.on{background:var(--interested);box-shadow:0 0 14px -3px var(--interested)}
+.rate .sw.indifferent.on{background:var(--indifferent);box-shadow:0 0 14px -3px var(--indifferent)}
 .rate .sw.no.on{background:var(--no);box-shadow:0 0 12px -4px var(--no)}
 .sw:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
@@ -208,6 +212,7 @@ body{
 .pill.love{color:#0a0a0f;background:var(--love);border-color:transparent}
 .pill.like{color:#0a0a0f;background:var(--like);border-color:transparent}
 .pill.interested{color:#0a0a0f;background:var(--interested);border-color:transparent}
+.pill.indifferent{color:#0a0a0f;background:var(--indifferent);border-color:transparent}
 .pill.no{color:var(--text);background:var(--raised);border-color:var(--line2)}
 .pill.empty{color:var(--faint);min-width:84px}
 .cmp-item.has-spark{background:linear-gradient(180deg,rgba(255,46,131,.06),transparent);box-shadow:inset 2px 0 0 var(--pink)}
@@ -324,6 +329,7 @@ body{
     <span class="legend-item"><span class="sw love"></span>Love it</span>
     <span class="legend-item"><span class="sw like"></span>Like</span>
     <span class="legend-item"><span class="sw interested"></span>Interested</span>
+    <span class="legend-item"><span class="sw indifferent"></span>Indifferent</span>
     <span class="legend-item"><span class="sw no"></span>No / hard limit</span>
   </div>
 
@@ -363,10 +369,12 @@ body{
   </p>
 
   <div class="version">
-    <span class="vtag">Kink Bonding · v1.4</span>
+    <span class="vtag">Kink Bonding · v1.6</span>
     <details class="changelog">
       <summary>Changelog</summary>
       <ul>
+        <li><b>v1.6</b> — Added a fifth rating, <b>Indifferent</b> (a new teal shade), sitting between Interested and No / hard limit and available on every kink's Giving and Receiving. Fixed the “Receiving” label overlapping the first rating dot on wide screens.</li>
+        <li><b>v1.5</b> — New <b>Mental Domination</b> category for the head-game side of kink. Added 15 psychological kinks (mind games / mindfuck, verbal degradation, objectification, dehumanization, consensual gaslighting play, mental bondage, brainwashing / conditioning, public humiliation, SPH, demeaning tasks, grovelling, silent treatment, anticipation &amp; dread, fear play, total power exchange) and moved Humiliation, Self-humiliation and Hypnotism in from their old categories.</li>
         <li><b>v1.4</b> — Added 25 more unique kinks gathered from kink glossaries and community lists, slotted into the categories they fit best — including <b>cock warming</b> under Domination, plus things like JOI, ruined orgasms, praise kink, brat taming, cuckolding, compersion, breeding, squirting, pony play, needle play, the Wartenberg pinwheel, dollification and sploshing. Each has its own hover description.</li>
         <li><b>v1.3</b> — Removed the top-corner ball gag &amp; ice cube, and enlarged the header so the title is no longer clipped. Added 6 new categories (Locations, Mood &amp; sensory, Power &amp; protocol, Roleplay characters, Modern &amp; distance, Primal &amp; rough) plus fresh entries in Intimacy, Toys and Restrictive — 70+ more kinks, each with its own hover description.</li>
         <li><b>v1.2</b> — Every kink now shows a friendly description on hover, and you can write your own when adding or editing an entry (✎). New “Tried-it list” button opens a checklist of every kink — custom ones included — to tick off what you've done. It saves automatically and downloads as a file.</li>
@@ -384,8 +392,8 @@ body{
    ============================================================ */
 
 const STORE_KEY = "tryst.v1";
-const ORDER  = ["love","like","interested","no"];
-const LABELS = {love:"Love it", like:"Like", interested:"Interested", no:"No"};
+const ORDER  = ["love","like","interested","indifferent","no"];
+const LABELS = {love:"Love it", like:"Like", interested:"Interested", indifferent:"Indifferent", no:"No"};
 
 /* friendly, kink-positive blurb for each seeded entry (shown on hover) */
 const DESC = {
@@ -630,7 +638,22 @@ const DESC = {
 "Dollification":"Becoming a perfect, posable doll — frozen poses, blank obedience and being dressed and displayed.",
 "Bimbofication":"Roleplaying a transformation into a giggly, glammed-up 'bimbo' persona — all curves, lashes and playful airheadedness.",
 "Predicament bondage":"Tied so escaping one discomfort drops you into another — a wickedly clever 'pick your struggle' puzzle.",
-"Sploshing / WAM (wet & messy)":"Gleefully messy play with goo, gunge, food and slime — slippery, silly, sensory fun (lay down a tarp first)."
+"Sploshing / WAM (wet & messy)":"Gleefully messy play with goo, gunge, food and slime — slippery, silly, sensory fun (lay down a tarp first).",
+"Public humiliation":"The blush of being teased, exposed or put on the spot in front of others — embarrassment as a thrill (keep any onlookers consenting).",
+"Verbal degradation":"Harsh, dirty, cut-you-down words used as a turn-on — being called names and made to feel filthy, all by agreement.",
+"Small penis humiliation (SPH)":"A specific degradation kink built around teasing about size — playful, cruel-on-request and strictly for those who get off on it.",
+"Objectification":"Being treated as a thing to be used, posed or displayed rather than a person — dehumanizing in the hottest way.",
+"Dehumanization":"Roleplay that strips away the 'person' — reduced to a pet, a toy, a hole or a number, all by mutual design.",
+"Mind games / mindfuck":"Deliberate psychological tricks, mixed signals and head-spinning manipulation that leave you delightfully off-balance.",
+"Gaslighting play (consensual)":"Pre-negotiated reality-bending head games for fans of disorientation — strict limits and thorough aftercare are the whole point.",
+"Mental bondage":"Held in place by command alone — 'don't move', 'you can't', and a mind that obeys without a single rope.",
+"Brainwashing / conditioning":"Roleplayed reprogramming — mantras, triggers and repetition 'rewiring' a willing sub into perfect compliance.",
+"Demeaning tasks":"Being set deliberately humbling or silly chores to prove devotion — service with a side of red cheeks.",
+"Grovelling":"Made to beg, apologize and plead at someone's feet — abject, theatrical submission.",
+"Ignoring / silent treatment":"Being pointedly ignored as a power move — starved of attention until you've earned it back.",
+"Anticipation & dread play":"The slow psychological build of not knowing what's coming — sweet, squirmy dread that's half the fun.",
+"Fear play":"Consensually playing with startle, suspense and adrenaline — a safe scare that sets the heart pounding (negotiated, with a safeword).",
+"Total power exchange (TPE)":"A deep, all-the-time dynamic where control is fully handed over — authority and trust woven into everyday life."
 };
 
 /* ---- starter list (adapted; every item gets giving + receiving) ---- */
@@ -638,14 +661,15 @@ const SEED = [
   ["Intimacy", ["Romance / affection","Hugging","Kissing (body)","Kissing (mouth)","Spooning","Using real names","Sleepover","Morning sex","Slow dancing","Eye gazing","Aftercare & cuddles"]],
   ["Clothing", ["Clothed sex","Lingerie","Stockings","Heels","Leather","Latex","Uniform","Cosplay","Cross-dressing","Formal clothing"]],
   ["Groupings", ["You + 1 male","You + 1 female","You + 1 male, 1 female","You + 2 males","You + 2 females","Orgy setting","Cuckolding","Hotwife","Compersion","Bukkake"]],
-  ["General", ["Handjobs / fingering","Blowjobs","Deep throating","Swallowing","Facials","Cunnilingus","Face-sitting","Edging","Teasing","Stripping / disrobing","Mutual masturbation","Self-humiliation","Squirting","Frottage (frot)"]],
+  ["General", ["Handjobs / fingering","Blowjobs","Deep throating","Swallowing","Facials","Cunnilingus","Face-sitting","Edging","Teasing","Stripping / disrobing","Mutual masturbation","Squirting","Frottage (frot)"]],
   ["Penetration", ["Penetration","Strap-on","Barebacking","Tantric / yoni","Fingering","Object insertion","Fisting","Breeding / impregnation fantasy","Creampie"]],
   ["Special positions", ["Free-hanging / love swings","Up against walls","69","Rope / chain suspension","Unseen actor","Stealth penetration"]],
   ["Butt stuff", ["Anal teasing / threats","Anal toys / plugging","Anal sex / pegging","Rimming","Double penetration","Anal fisting"]],
   ["Restrictive", ["Gag","Collar","Leash","Rope bondage","Mitts","Cuffs","Wall / cross mounting","Stockades","Chastity gear","Encasement","Blindfolds","Sensory deprivation","Spreader bars","Under-bed restraints","Bondage tape","Predicament bondage"]],
   ["Toys", ["Dildos","Plugs","Vibrators","Magic wands","Sybians","Sex machines","Cock rings","Anal beads","Remote-control toys","Nipple suckers"]],
   ["Domination", ["Dominant / submissive","Domestic servitude","Master / slave (M/s)","DD/lg, MD/lb","Discipline","Begging","Forced orgasm","Orgasm control","Orgasm denial","Cock warming","Ruined orgasms","Praise kink","Brat taming","JOI (jerk-off instructions)","Findom (financial domination)","Feminization / sissy play"]],
-  ["Scenarios", ["Glory hole","Humiliation","Exhibitionism","Voyeurism","Medical","Pet play (soft)","Pet play (hard)","Human furniture","Human auction / appraisal","Slave training","Interrogation","Gangbang","Kidnapping (roleplay)","Sleep play","Hypnotism","Unaware / free use","Fake public use","Practical sex ed","Pony play"]],
+  ["Mental Domination", ["Humiliation","Public humiliation","Self-humiliation","Verbal degradation","Small penis humiliation (SPH)","Objectification","Dehumanization","Mind games / mindfuck","Gaslighting play (consensual)","Mental bondage","Hypnotism","Brainwashing / conditioning","Demeaning tasks","Grovelling","Ignoring / silent treatment","Anticipation & dread play","Fear play","Total power exchange (TPE)"]],
+  ["Scenarios", ["Glory hole","Exhibitionism","Voyeurism","Medical","Pet play (soft)","Pet play (hard)","Human furniture","Human auction / appraisal","Slave training","Interrogation","Gangbang","Kidnapping (roleplay)","Sleep play","Unaware / free use","Fake public use","Practical sex ed","Pony play"]],
   ["Taboo scenarios", ["Incest (roleplay)","Age play","Non-con / CNC","Necrophilia (roleplay)","Cheating","Public play (real)"]],
   ["Surrealism", ["Futanari","Furry","Transformation","Tentacles","Monster / beast","Alien","Dollification","Bimbofication"]],
   ["Fluids", ["Blood","Watersports","Scat","Cum play","Spit play","Lactation / milking"]],
